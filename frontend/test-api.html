@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API Connection</title>
+</head>
+<body>
+    <h1>Testing BlogNest API</h1>
+    <div id="result">Testing...</div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            
+            try {
+                // Test the API
+                const response = await fetch('../backend/api/get-posts.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    result.innerHTML = `
+                        <p style="color: green;">✅ API is working!</p>
+                        <p>Total posts: ${data.total}</p>
+                        <p>Showing: ${data.showing}</p>
+                        <h3>Posts:</h3>
+                        <ul>
+                            ${data.posts.map(post => `<li>${post.title} - by ${post.author_name}</li>`).join('')}
+                        </ul>
+                    `;
+                } else {
+                    result.innerHTML = `<p style="color: red;">❌ API Error: ${data.message}</p>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">❌ Connection Error: ${error.message}</p>`;
+                result.innerHTML += `<p>Make sure PHP server is running: php -S localhost:8000</p>`;
+            }
+        }
+        
+        testAPI();
+    </script>
+</body>
+</html>

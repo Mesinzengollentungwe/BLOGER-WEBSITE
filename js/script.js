@@ -42,7 +42,10 @@ document.addEventListener('DOMContentLoaded', function () {
   links.forEach(function (link) {
     link.addEventListener('click', function () {
       navLinks.classList.remove('open');
-      document.getElementById('menuIcon').className = 'fa fa-bars';
+      var menuIcon = document.getElementById('menuIcon');
+      if (menuIcon) {
+        menuIcon.className = 'fa fa-bars';
+      }
       document.body.style.overflow = '';
       menuOpen = false;
     });
